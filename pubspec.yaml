@@ -1,0 +1,75 @@
+name: fundi_connect_app
+description: A complete Flutter mobile frontend application for the Fundi Connect platform.
+# The following line prevents the file from being accidentally published to pub.dev
+publish_to: 'none' 
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0' # Adjust based on your current Flutter SDK version
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # The core package for iOS-style icons
+  cupertino_icons: ^1.0.6
+
+  # State management (used implicitly in the comprehensive code)
+  provider: ^6.1.1 
+  
+  # For the Technician Category icons (used in lib/data/mock_data.dart and lib/widgets/category_card.dart)
+  font_awesome_flutter: ^10.7.0 
+  
+  # NEW: Dependencies for Icon and Splash Screen functionality
+  flutter_launcher_icons: ^0.13.1 
+  flutter_native_splash: ^2.3.11 
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Recommended lints for good coding practices
+  flutter_lints: ^2.0.0
+
+# ----------------------------------------------------------------------
+# ASSET CONFIGURATION
+# ----------------------------------------------------------------------
+flutter:
+
+  # This line is essential for using Material Design icons
+  uses-material-design: true
+
+  # UNCOMMENTED: To include the assets/images folder where your logo should be stored
+  assets:
+    - assets/images/ 
+    # Ensure you create the folder: fundi_connect_app/assets/images/
+    # And place your logo as: fundi_connect_app/assets/images/app_logo.png
+    
+  # fonts:
+  #   - family: Roboto
+  #     fonts:
+  #       - asset: assets/fonts/Roboto-Regular.ttf
+  #       - asset: assets/fonts/Roboto-Bold.ttf
+  #         weight: 700
+
+# ----------------------------------------------------------------------
+# LAUNCHER ICON CONFIGURATION (For the App Icon on the Home Screen)
+# ----------------------------------------------------------------------
+flutter_launcher_icons:
+  image_path: "assets/images/app_logo.png"
+  android: "launcher_icon" # Use "launcher_icon" if you have min_sdk_android 21+
+  ios: true
+  min_sdk_android: 21 # Required for Adaptive Icons
+  adaptive_icon_foreground: "assets/images/app_logo.png" # The colored foreground part
+  adaptive_icon_background: "#FFFFFF" # Use pure white as the background color
+
+# ----------------------------------------------------------------------
+# NATIVE SPLASH SCREEN CONFIGURATION (For the Startup Screen)
+# ----------------------------------------------------------------------
+flutter_native_splash:
+  color: "#FFFFFF" # The background color of the splash screen
+  image: "assets/images/app_logo.png" # The logo image centered on the screen
+  android: true
+  ios: true
+  web: false # Set to true if you plan to deploy to web later
